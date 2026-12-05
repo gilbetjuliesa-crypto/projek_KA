@@ -1,7 +1,7 @@
 import threading, time, os
 from flask import Flask, redirect, render_template, request, url_for
-from core.controller import Kontroler
-from core.sumber import SumberSimulasi, SumberVideo
+from Core.controller import Kontroler
+from Core.sumber import SumberSimulasi, SumberVideo
 
 app = Flask(__name__)
 kontroler, sumber, kunci = Kontroler(), SumberSimulasi(), threading.Lock()
