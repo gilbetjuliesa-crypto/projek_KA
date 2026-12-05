@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="1">
+  <title>Panel Status Jalur</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="panel">
+  <!-- Status Fase Aktif & Sisa Waktu -->
+  <div class="stat">{{ status }}</div>
+
+  <!-- Grid Kartu Kondisi Tiap Jalur -->
+  <div class="grid">
+    {% set daftar_jalur = s.get('jalur') or s.get('frames', []) %}
+    {% for j in daftar_jalur %}
+      {% set nama = j.get('nama') or j.get('Nama_Jalur') or ('Jalur ' ~ loop.index) %}
+      {% set is_aktif = (nama == s.get('aktif')) and (s.get('fase') in ['HIJAU', 'KUNING']) %}
+      {% set lampu = s.get('fase') if is_aktif else 'MERAH' %}
+
+      {% set kategori = j.get('Kategori_Kepadatan') or j.get('kategori') or 'Sepi' %}
+      {% set jumlah = j.get('Jumlah_Kendaraan') if j.get('Jumlah_Kendaraan') is not none else j.get('jumlah', 0) %}
+      {% set prioritas = j.get('Status_Prioritas') or j.get('prioritas') or 'Normal' %}
+      {% set durasi = j.get('Durasi_Lampu_Hijau') or j.get('durasi') or 15 %}
+
+      <div class="card {{ 'on' if is_aktif else '' }}">
+        <!-- Visualisasi Lampu Lalu Lintas -->
+        <div class="tl">
+          <div class="dot merah {{ 'a' if lampu == 'MERAH' else '' }}"></div>
+          <div class="dot kuning {{ 'a' if lampu == 'KUNING' else '' }}"></div>
+          <div class="dot hijau {{ 'a' if lampu == 'HIJAU' else '' }}"></div>
+        </div>
+
+        <!-- Informasi Slot Frame Jalur -->
+        <div class="info">
+          <div>
+            <b>{{ nama }}</b>
+            <span class="tag {{ kategori }}">{{ kategori }}</span>
+          </div>
+          <div>Jumlah Kendaraan: <b>{{ jumlah }}</b> <span class="mut">kendaraan</span></div>
+          <div>Prioritas: {{ prioritas }}</div>
+          <div>Durasi Hijau: {{ durasi }} <span class="mut">detik</span></div>
+          {% if j.get('tunggu') is not none or j.get('waktu_tunggu') is not none %}
+            <div class="mut">Waktu tunggu: {{ j.get('tunggu') if j.get('tunggu') is not none else j.get('waktu_tunggu') }} dtk</div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

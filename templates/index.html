@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lampu Lalu Lintas Adaptif</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Lampu Lalu Lintas Adaptif</h1>
+  <div class="sub">Sistem Kendali Lalu Lintas Berbasis Frame &amp; Forward Chaining</div>
+
+  <div class="bar">
+    <!-- Form Input Kecepatan Simulasi -->
+    <form action="{{ url_for('speed') }}" method="post">
+      <label for="speed">Kecepatan Simulasi:</label>
+      <select id="speed" name="speed" onchange="this.form.submit()">
+        <option value="1" {% if speed == 1 %}selected{% endif %}>1x (Normal)</option>
+        <option value="2" {% if speed == 2 %}selected{% endif %}>2x</option>
+        <option value="5" {% if speed == 5 %}selected{% endif %}>5x</option>
+        <option value="10" {% if speed == 10 %}selected{% endif %}>10x</option>
+      </select>
+    </form>
+
+    <!-- Form Input Sumber Video (OpenCV) -->
+    <form action="{{ url_for('ganti_sumber') }}" method="post" enctype="multipart/form-data">
+      <label for="video">Sumber Video:</label>
+      <input type="file" id="video" name="video" accept="video/*" required>
+      <button type="submit">Unggah Video</button>
+    </form>
+
+    <!-- Form Reset ke Sumber Simulasi Acak -->
+    <form action="{{ url_for('ganti_sumber') }}" method="post">
+      <button type="submit">Gunakan Simulasi</button>
+    </form>
+  </div>
+
+  <!-- Menampilkan Output Real-Time dari Route /panel -->
+  <iframe class="frame" src="{{ url_for('panel') }}" title="Panel Status Lampu Lalu Lintas"></iframe>
+</body>
+</html>
