@@ -11,7 +11,6 @@
   <div class="sub">Sistem Kendali Lalu Lintas Berbasis Frame &amp; Forward Chaining</div>
 
   <div class="bar">
-    <!-- Form Input Kecepatan Simulasi -->
     <form action="{{ url_for('speed') }}" method="post">
       <label for="speed">Kecepatan Simulasi:</label>
       <select id="speed" name="speed" onchange="this.form.submit()">
@@ -22,20 +21,49 @@
       </select>
     </form>
 
-    <!-- Form Input Sumber Video (OpenCV) -->
     <form action="{{ url_for('ganti_sumber') }}" method="post" enctype="multipart/form-data">
       <label for="video">Sumber Video:</label>
       <input type="file" id="video" name="video" accept="video/*" required>
       <button type="submit">Unggah Video</button>
     </form>
 
-    <!-- Form Reset ke Sumber Simulasi Acak -->
     <form action="{{ url_for('ganti_sumber') }}" method="post">
       <button type="submit">Gunakan Simulasi</button>
     </form>
   </div>
 
-  <!-- Menampilkan Output Real-Time dari Route /panel -->
+  <div class="bar">
+    <form action="{{ url_for('latih_mulai') }}" method="post">
+      <button type="submit">Latih Model dari Video</button>
+    </form>
+    <span id="latih-status" class="mut">Training: memuat status...</span>
+  </div>
+
+  <script>
+    async function cekLatih() {
+      try {
+        const s = await (await fetch("{{ url_for('latih_status') }}", { cache: "no-store" })).json();
+        let t = `Training: ${s.tahap} - ${s.pesan}`;
+
+        if (s.tahap === "melatih" && s.total)
+          t += ` (${Math.round(100 * s.epoch / s.total)}%)`;
+
+        if (s.tahap === "selesai" && s.map50 != null)
+          t += ` | mAP50: ${s.map50}`;
+
+        document.getElementById("latih-status").textContent = t;
+      } catch (e) {}
+
+      setTimeout(cekLatih, 2000);
+    }
+
+    cekLatih();
+  </script>
+
+  {% if ada_video %}
+    <img class="vid" src="{{ url_for('deteksi') }}" alt="Deteksi kendaraan">
+  {% endif %}
+
   <iframe class="frame" src="{{ url_for('panel') }}" title="Panel Status Lampu Lalu Lintas"></iframe>
 </body>
 </html>

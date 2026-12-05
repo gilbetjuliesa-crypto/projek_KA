@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="1">
+  <!-- <meta http-equiv="refresh" content="1"> (diganti skrip pembaruan mulus di bawah) -->
   <title>Panel Status Jalur</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -43,9 +43,33 @@
           {% if j.get('tunggu') is not none or j.get('waktu_tunggu') is not none %}
             <div class="mut">Waktu tunggu: {{ j.get('tunggu') if j.get('tunggu') is not none else j.get('waktu_tunggu') }} dtk</div>
           {% endif %}
+          {% if j.get('jejak') %}
+            <div class="mut">Rule: {{ j.get('jejak') }}</div>
+          {% endif %}
         </div>
       </div>
     {% endfor %}
   </div>
+
+  <!-- [TAMBAHAN] Perbarui panel tanpa memuat ulang halaman (tidak berkedip, animasi lampu halus) -->
+  <script>
+    function sinkron(a, b) {
+      if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+      if (a.nodeType !== 1 || a.tagName === "SCRIPT") return;
+      if (a.className !== b.className) a.className = b.className;
+      var ak = a.childNodes, bk = b.childNodes;
+      if (ak.length !== bk.length) { a.innerHTML = b.innerHTML; return; }
+      for (var i = 0; i < bk.length; i++) sinkron(ak[i], bk[i]);
+    }
+    async function segarkan() {
+      try {
+        var r = await fetch("{{ url_for('panel') }}", { cache: "no-store" });
+        var doc = new DOMParser().parseFromString(await r.text(), "text/html");
+        sinkron(document.body, doc.body);
+      } catch (e) {}
+      setTimeout(segarkan, 200);
+    }
+    setTimeout(segarkan, 200);
+  </script>
 </body>
 </html>

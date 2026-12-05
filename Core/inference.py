@@ -1,6 +1,4 @@
-"""Forward chaining: ulangi rule sampai tidak ada fakta baru (data -> kesimpulan)."""
 from .rules import RULES
-
 
 def forward_chaining(frame):
     frame.reset_kesimpulan()

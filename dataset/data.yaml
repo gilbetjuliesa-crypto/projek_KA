@@ -1,0 +1,9 @@
+path: D:/GitHub/projek_KA/dataset
+train: train/images
+val: val/images
+
+names:
+  0: mobil
+  1: motor
+  2: bus
+  3: truk
