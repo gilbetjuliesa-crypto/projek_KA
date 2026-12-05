@@ -1,1 +1,1 @@
-{"tahap": "melatih", "pesan": "Epoch 1/20", "epoch": 1, "total": 20, "waktu": 1796472753.9578736}
+{"tahap": "selesai", "pesan": "Training selesai. Hasil: C:\\Users\\mglen\\Documents\\GitHub\\projek_KA\\runs\\detect\\runs\\detect\\latih_20261205_204619", "epoch": 5, "total": 5, "waktu": 1796479910.2358277, "folder": "C:\\Users\\mglen\\Documents\\GitHub\\projek_KA\\runs\\detect\\runs\\detect\\latih_20261205_204619", "map50": 0.576}
